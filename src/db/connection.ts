@@ -14,7 +14,7 @@ let client
 if (isProd) {
 	client = createPool()
 } else {
-	client = remember('pgPool', () => createPool())
+	client = remember('dbPool', () => createPool())
 }
 
 export const db = drizzle({ client, schema })
